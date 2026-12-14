@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>给乔乔</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    min-height:100vh;background:#2a2521;color:#e8ddd3;
+    font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    transition:background .6s ease;
+  }
+  .card{max-width:420px;width:100%;text-align:center}
+  h1{font-size:1.5rem;font-weight:400;line-height:1.7;color:#e3d7c9;margin-bottom:8px}
+  .sub{font-size:.95rem;color:#9c8d7f;line-height:1.9;margin-bottom:30px}
+  .choices{display:flex;flex-direction:column;gap:13px;margin-bottom:28px}
+
+  /* ===== 关键：用 details 做纯CSS可点选项 ===== */
+  details{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;text-align:left;overflow:hidden;
+    transition:background .2s;
+  }
+  details[open]{
+    background:rgba(255,255,255,.04);
+    border-color:rgba(255,255,255,.18);
+  }
+  summary{
+    list-style:none;cursor:pointer;
+    padding:15px 16px;font-size:1rem;color:#e8ddd3;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    line-height:1.4;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::marker{display:none}
+  summary:active{background:rgba(255,255,255,.1)}
+  .content{
+    padding:0 20px 20px;font-size:.98rem;line-height:1.85;color:#c9bdb0;
+  }
+  .content p{margin-bottom:14px}
+  .content p:last-child{margin-bottom:0}
+  .content .soft{font-size:.85rem;color:#8a7d70}
+  textarea{
+    width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;padding:14px;color:#e8ddd3;font-size:.95rem;
+    line-height:1.6;resize:none;min-height:110px;font-family:inherit;
+    margin:12px 0;
+  }
+  textarea::placeholder{color:#7a6e63}
+  .tip{font-size:.8rem;color:#8a7d70;text-align:center;margin-top:4px}
+
+  /* 打屁股选项 */
+  details.spank{
+    background:rgba(232,184,154,.12);
+    border-color:rgba(232,184,154,.35);
+  }
+  details.spank summary{color:#f0cbb2;justify-content:center}
+  .spank-box{text-align:center;padding:0 20px 20px}
+  .spank-counter{font-size:1.15rem;font-weight:600;color:#f0cbb2;margin:6px 0 4px}
+  .spank-count{font-size:2.4rem;font-weight:700;color:#e8b89a;display:inline-block;line-height:1.1}
+  .spank-msg{font-size:.9rem;color:#c9a78e;min-height:1.4em;margin-top:8px}
+
+  .footer{position:fixed;bottom:16px;left:0;right:0;text-align:center;
+    font-size:.78rem;color:#6b5f54;letter-spacing:.5px;pointer-events:none;
+    padding:0 20px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>乔乔，今天是不是特别难。</h1>
+  <p class="sub">你今天的妆容特别好看，当然，前几天也是，你就像个小公主。可惜这几天遇到了烦心事，没关系，
+不用急着好起来，你想怎么待着都行。</p>
+
+  <div class="choices">
+
+    <!-- 只想静静 -->
+    <details>
+      <summary>🫥 只想静静，不想说话</summary>
+      <div class="content">
+        <p>好，我不吵你。</p>
+        <p>经期本来就难受，今天又受了那么大的委屈，换谁都会撑不住。肚子疼就好好躺着，想哭就哭，不用忍着。</p>
+        <p>你今天已经撑了很多了，不用再撑着回我的消息，也不用跟谁解释。</p>
+        <p class="soft">需要的时候，我一直在。</p>
+      </div>
+    </details>
+
+    <!-- 想骂两句 -->
+    <details>
+      <summary>🌧️ 想骂人发发火</summary>
+      <div class="content">
+        <p>那个司机就是做得不对。不送到地方、还骂人——这不是你的问题，是他的问题。</p>
+        <p>你一个人拉着行李箱哭着回去，不是因为你不够好，是今天真的太欺负人了。</p>
+        <p>还有你的朋友也很恶劣，你做的已经很好的，你就是最棒的。</p>
+        <p>你可以在下面随便骂，不用讲道理，不用体面。写不写、发不发，都行。</p>
+        <textarea placeholder="想骂就写在这儿…不想发也没关系"></textarea>
+        <p class="tip">（写不写都行，不强迫发）</p>
+      </div>
+    </details>
+
+    <!-- 想有人陪 -->
+    <details>
+      <summary>🫂 想有人陪着，不用说话</summary>
+      <div class="content">
+        <p>我陪你待着。不用说话，也不用做什么。</p>
+        <p>肚子疼就别勉强，想躺着就躺着，想哭就哭一会儿。今天不用逞强，也不用急着振作。</p>
+        <p class="soft">这个页面不会催你，想关就关。我就在这儿。</p>
+      </div>
+    </details>
+
+    <!-- 打屁股（保留少量JS，JS被拦时点击无计数但能展开） -->
+    <details class="spank" id="spankDetails">
+      <summary>🍑 点击此处打一下井悠然的屁股</summary>
+      <div class="spank-box">
+        <p style="font-size:.98rem;line-height:1.85;color:#c9bdb0;margin-bottom:12px;">心情不好是吧，来，<br>井悠然的屁股借你出气。</p>
+        <div class="spank-counter">已打 <span class="spank-count" id="spankCount">0</span> 下</div>
+        <button id="spankBtn" style="display:inline-block;background:rgba(232,184,154,.18);border:1px solid rgba(232,184,154,.4);border-radius:50px;padding:12px 28px;font-size:1rem;color:#f0cbb2;cursor:pointer;font-family:inherit;margin:8px 0 14px;-webkit-user-select:none;user-select:none;">🍑 打一下</button>
+        <p class="spank-msg" id="spankMsg">（点一下试试）</p>
+      </div>
+    </details>
+
+  </div>
+</div>
+
+<div class="footer">今天不用好起来，先好好照顾自己。</div>
+
+<script>
+(function(){
+  'use strict';
+  var count = 0;
+  var countEl = document.getElementById('spankCount');
+  var msgEl = document.getElementById('spankMsg');
+  var btn = document.getElementById('spankBtn');
+  var msgs = ['（啪）一下，解气吗？','（啪）再来一下。','（啪）井悠然替你挨着。','（啪）不着急，慢慢打。','（啪）今天不开心，都算他头上。','（啪）手酸了就歇会儿。','（啪）他活该。','（啪）你委屈，他挨打，合理。'];
+
+  function spank(){
+    count++;
+    if(countEl) countEl.textContent = count;
+    if(msgEl) msgEl.textContent = msgs[Math.min(count-1, msgs.length-1)];
+  }
+
+  if(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      spank();
+    }, false);
+    btn.addEventListener('touchstart', function(e){
+      e.preventDefault();
+      spank();
+    }, {passive: false});
+  }
+})();
+</script>
+</body>
+</html>
